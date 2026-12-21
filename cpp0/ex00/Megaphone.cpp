@@ -1,14 +1,12 @@
 #include <stdio.h>
 #include <iostream>
 
-using namespace std;
-
-void PrintLine(string line)
+void PrintLine(std::string line)
 {
-    cout << line;
+    std::cout << line;
 }
 
-void MakeBiggerAlpha(string line)
+void MakeBiggerAlpha(std::string line)
 {
     int i = 0;
     while(line[i])
@@ -27,7 +25,7 @@ int main(int argc, char *argv[])
     int i = 1;
     if (argc == 1)
     {
-        cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *\n";
+        std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *\n";
         return 1;
     }
     while(argv[i])
@@ -35,6 +33,6 @@ int main(int argc, char *argv[])
         MakeBiggerAlpha((argv[i]));
         i++;
     }
-    cout << "\n";
+    std::cout << "\n";
     return 0;
 }
