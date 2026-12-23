@@ -1,10 +1,14 @@
 #include "main.h"
 
+Contact::~Contact()
+{
+};
+
 PhoneBook::~PhoneBook()
 {
 };
 
-bool PhoneBook::IsEmpty(std::string line)
+bool Contact::IsEmpty(std::string line)
 {
 	if (line.find_first_not_of(" \t") == std::string::npos)
 	{
@@ -13,9 +17,9 @@ bool PhoneBook::IsEmpty(std::string line)
 	return false;
 }
 
-bool PhoneBook::IsListEnd()
+bool PhoneBook::IsListEnd(int index)
 {
-	if (PhoneBookIndex == -1)
+	if (contacts[index].PhoneBookIndex == -1)
 		return true;
 	return false;
 }
@@ -28,7 +32,12 @@ void PhoneBook::PrintHeaderPhoneList()
 				<< std::setw(10) << "NICK NAME" << "|" << std::endl;
 }
 
-void PhoneBook::PrintPhoneBook()
+void PhoneBook::PrintContactList(int index)
+{
+	contacts[index].PrintPhoneBook();
+}
+
+void Contact::PrintPhoneBook()
 {
 	std::string temp[5];
 	int i = 0;
@@ -51,7 +60,12 @@ void PhoneBook::PrintPhoneBook()
 
 }
 
-void PhoneBook::PrintAllData()
+void PhoneBook::PrintOneUserData(int index)
+{
+	contacts[index].PrintAllData();
+}
+
+void Contact::PrintAllData()
 {
 	std::cout	<< "First	Name : " << info[FIRSTNAME] << std::endl
 				<< "Last	Name : " << info[LASTNAME] << std::endl
@@ -59,8 +73,13 @@ void PhoneBook::PrintAllData()
 				<< "Phone	Number : " << info[PHONENUMBER] << std::endl
 				<< "Darkest Secret : " << info[DARKESTSECRET] << std::endl;
 }
+void PhoneBook::Add(int index)
+{
+	contacts[index].AddContact();	
+	contacts[index].PhoneBookIndex = index;
+}
 
-bool PhoneBook::AddContact()
+bool Contact::AddContact()
 {
     std::string quest[5];
     quest[FIRSTNAME] = "First Name :";
@@ -82,12 +101,12 @@ bool PhoneBook::AddContact()
     return true;
 }
 
-void PhoneBook::SetIndexNegative(PhoneBook *test)
+void PhoneBook::SetIndexNegative()
 {
 	int i = 0;
 	while(i != 8)
 	{
-		test[i].PhoneBookIndex = -1;
+		contacts[i].PhoneBookIndex = -1;
 		i++;
 	}
 }

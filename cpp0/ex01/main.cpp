@@ -2,12 +2,11 @@
 
 int main()
 {
-	const int PHONE_BOOK_SIZE = 8;
 	int i = 0;
 	int b = 0;
 	std::string command;
-	PhoneBook PhoneList[PHONE_BOOK_SIZE];
-	PhoneList[0].SetIndexNegative(PhoneList);
+	PhoneBook PhoneList;
+	PhoneList.SetIndexNegative();
 	while(command != "EXIT")
 	{
 		std::cout << "COMMAND > ";
@@ -15,8 +14,7 @@ int main()
 			break ;
 		if (command == "ADD")
 		{
-			PhoneList[i].AddContact();
-			PhoneList[i].PhoneBookIndex = i;
+			PhoneList.Add(i);
 			i++;
 			if (i == 8)
 				i = 0;
@@ -24,10 +22,10 @@ int main()
 		if (command == "SEARCH")
 		{
 			int ListCounter = -1;
-			PhoneList[b].PrintHeaderPhoneList();
-			while(!PhoneList[b].IsListEnd() && b != 8)
+			PhoneList.PrintHeaderPhoneList();
+			while(!PhoneList.IsListEnd(b) && b != 8)
 			{
-				PhoneList[b].PrintPhoneBook();
+				PhoneList.PrintContactList(b);
 				ListCounter++;
 				if (b == 7)
 					break;
@@ -42,7 +40,7 @@ int main()
 					if (c >= 0 && c <= 9)
 					{
 						if (c <= ListCounter)
-							PhoneList[c].PrintAllData();
+							PhoneList.PrintOneUserData(c);
 						else
 							std::cout << "THE INDEX, DOES NOT EXIST ON THE LIST" << std::endl;
 					}
