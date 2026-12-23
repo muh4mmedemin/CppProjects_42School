@@ -23,10 +23,12 @@ int main()
 		}
 		if (command == "SEARCH")
 		{
+			int ListCounter = -1;
 			PhoneList[b].PrintHeaderPhoneList();
 			while(!PhoneList[b].IsListEnd() && b != 8)
 			{
 				PhoneList[b].PrintPhoneBook();
+				ListCounter++;
 				if (b == 7)
 					break;
 				b++;
@@ -39,7 +41,7 @@ int main()
 					int c = command[0] - 48;
 					if (c >= 0 && c <= 9)
 					{
-						if (c <= b)
+						if (c <= ListCounter)
 							PhoneList[c].PrintAllData();
 						else
 							std::cout << "THE INDEX, DOES NOT EXIST ON THE LIST" << std::endl;
@@ -52,6 +54,7 @@ int main()
 			}
 			else
 				break;
+			command = "";
 			b = 0;
 		}
 	}
