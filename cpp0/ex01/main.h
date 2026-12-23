@@ -1,17 +1,27 @@
 #include <iostream>
+#include <iomanip>
 #include <string>
 
-using namespace std;
+enum Question {
+	FIRSTNAME,
+	LASTNAME,
+	NICKNAME,
+	PHONENUMBER,
+	DARKESTSECRET
+};
 
 class PhoneBook
 {
 	private:
-        string info[5];
+        std::string info[5];
 	public:
 		int PhoneBookIndex;
-		bool IsEmpty(string line);
+		bool IsEmpty(std::string line);
+		void SetIndexNegative(PhoneBook *test);
 		bool AddContact();
-		void PrintPhoneBook(int index);
+		void PrintPhoneBook();
+		void PrintHeaderPhoneList();
+		void PrintAllData();
 		bool IsListEnd();
 		~PhoneBook();
 };
